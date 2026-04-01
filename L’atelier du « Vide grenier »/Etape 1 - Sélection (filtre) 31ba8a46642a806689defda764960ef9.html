@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Etape 1 - Sélection (filtre)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="31ba8a46-642a-8066-89de-fda764960ef9" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Etape%201%20-%20S%C3%A9lection%20(filtre)/openclipart-vectors-erlenmeyer-flask-147010_1920.png"/></div><h1 class="page-title" dir="auto">Etape 1 - Sélection (filtre)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-80f1-a559-c449e0272687" class="">Notions visées</h2></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-8090-a33c-da53660f5d7b" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">Mise en œuvre d’</mark><mark class="highlight-teal"><a href="Notions%20cl%C3%A9s/It%C3%A9rateurs%20(Iterator)%2031ea8a46642a80c98063f321c588219b.html">itérateurs</a></mark><mark class="highlight-teal"> sous forme de listes dans des boucles et dans la </mark><mark class="highlight-teal"><strong>fonction native </strong></mark><em><mark class="highlight-teal"><code><strong>filter</strong></code></mark></em><mark class="highlight-teal">,</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-807c-ae21-d3934e5beedc" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">La fonction </mark><mark class="highlight-teal"><code>filter</code></mark><mark class="highlight-teal"> et de l’</mark><mark class="highlight-teal"><strong>alternative</strong></mark><mark class="highlight-teal"> qu’elle propose</mark><mark class="highlight-teal"><strong> à la version boucle + tests</strong></mark><mark class="highlight-teal">,</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-80f8-b186-f68df0cb884c" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">Approche et manipulation d’une </mark><mark class="highlight-teal"><strong>fonction d’ordre supérieur </strong></mark><mark class="highlight-teal">: utiliser une fonction en tant	qu’argument de la fonction </mark><mark class="highlight-teal"><code>filter</code></mark><mark class="highlight-teal">,</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-8064-a379-de88e0217010" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">Introduction à la notion de </mark><mark class="highlight-teal"><strong>typage Duck</strong></mark><mark class="highlight-teal">. La fonction </mark><mark class="highlight-teal"><code>sort</code></mark><mark class="highlight-teal"> renvoie bien un itérateur mais celui-ci n’est pas une liste…</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-8045-a115-e95f3020b868" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">Les </mark><mark class="highlight-teal"><strong>fonction lambda</strong></mark><mark class="highlight-teal">, </mark></li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-80ee-8ffe-fbd64a0a3837" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">Les</mark><mark class="highlight-teal"><strong> liste en compréhension</strong></mark></li></ul></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-8075-9d2f-f80667292e37" class="">Notions préalables</h2></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-80a0-947e-ef3d1b7d7ef3" class="">Les itérateurs</h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80b7-b78e-de0791118140" class="">Un itérateur est un objet à travers lequel il est possible de parcourir une collection d’éléments en accédant à ces derniers les uns après les autres.  Ils apparaissent en Python sous des formes diverses, comme les listes, les tuples, les sets, les ensembles… Si vous n’êtes pas à l’aise avec cette notion, nous vous invitons à vous familiariser avec celle-ci. La rubrique <a href="Notions%20cl%C3%A9s/It%C3%A9rateurs%20(Iterator)%2031ea8a46642a80c98063f321c588219b.html">Itérateurs </a>est à votre disposition pour cela.</p></div><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-80af-a04a-db3a70dd3408" class="">Contexte</h2></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8079-abbc-db2fc718d6c3" class=""><mark class="highlight-blue">Les trois organisateurs du vide grenier considèrent que la valeur de certains objets est si minime qu&#x27;il ne vaut pas la peine de passer du temps à essayer de les vendre. Ils souhaitent donc éliminer de leurs étals tous les objets dont le prix de vente estimé est inférieur strictement à 10 euros.</mark></p></div><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-802f-850a-cc8dd180d773" class="">Objectif de l’étape</h2></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8016-8dd1-f953b9582559" class="">Implémenter les fonctions qui parcourent une liste d’éléments de type Items pour produire une nouvelle liste ne contenant <span style="border-bottom:0.05em solid">que</span> les Items dont le prix est supérieur ou égal à la valeur seuil.</p></div><div style="display:contents" dir="auto"><p id="31ea8a46-642a-8094-805e-de257dba7341" class="">Exemple :</p></div><div style="display:contents" dir="auto"><p id="31ea8a46-642a-80b2-b44a-d0ef915da5b6" class="">Soit la liste initiale suivante :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="31ea8a46-642a-8077-8bfc-e76028e14826" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">[(Seller.C, ItemCategory.VETEMENTS, &quot;Jean taille L&quot;, 15),
+(Seller.C, ItemCategory.BRICOLAGE, &quot;Gants taille L&quot;, 5),
+(Seller.C, ItemCategory.AMEUBLEMENT, &quot;Vase&quot;, 8)]</code></pre></div><div style="display:contents" dir="auto"><p id="31ea8a46-642a-8012-9b1e-e994290f54bc" class="">Avec un seuil de 10 euros, la fonction doit renvoyer la liste ci-dessous :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="31ea8a46-642a-807f-bfe8-db8e614feb2f" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">[(Seller.C, ItemCategory.VETEMENTS, &quot;Jean taille L&quot;, 15)]</code></pre></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80ce-badf-df419438e78c" class=""><mark class="highlight-red">Attention :</mark></p></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-80ae-90d8-f8460a996c64" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-red">L’objet liste fourni en argument (liste initiale) ne doit donc pas être altéré,</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-8093-8434-f018d1517e74" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-red">La liste résultat ne doit pas modifier l&#x27;ordre des objets tel que trouvé dans la liste initiale.</mark></li></ul></div><div style="display:contents" dir="auto"><h3 id="31ba8a46-642a-80d7-9bed-e9a0c429ead1" class="">Partie A</h3></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80eb-a5a5-d07abf37c4d0" class=""><mark class="highlight-pink_background">Tâche à réaliser : </mark>dans le fichier <strong>fp_workshop1/e1_filtre.py</strong>, implémenter la <strong>méthode </strong><code><strong>filter_items_classic</strong></code>.  Dans cette fonction, il s&#x27;agit de mettre en œuvre un filtre en utilisant les concepts de <strong>boucle</strong> et de <strong>condition</strong>. La fonction à implémenter admet en entrée la liste des objets à filtrer (<em>items:list[Item]</em>), et produit en sortie une <span style="border-bottom:0.05em solid">nouvelle </span>liste composée uniquement des objets (Item) remplissant la condition souhaitée (<em>items:list[Item]</em>).</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-803c-964f-e68e4acfc654" class=""><mark class="highlight-red">Rappel:</mark></p></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-8090-a7c6-f63e115272ce" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-red">L’objet liste fourni en argument (liste initiale) ne doit donc pas être altéré,</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-80d9-8057-dcab4be25e5e" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-red">La liste résultat ne doit pas modifier l&#x27;ordre des objets tel que trouvé dans la liste initiale.</mark></li></ul></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8089-b0a0-d7036917c672" class="">En pratique :</p></div><div style="display:contents" dir="auto"><ul id="325a8a46-642a-8068-bd26-cabff28d6dee" class="bulleted-list"><li style="list-style-type:disc">Rappel : le code source à utiliser est accessible depuis le dépôt git : git clone <a href="https://username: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@github.com/MedenAgan15/Collaborative-learning.git">https://username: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@github.com/MedenAgan15/Collaborative-learning.git</a></li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-8022-9be9-d97da2c70b09" class="bulleted-list"><li style="list-style-type:disc">La liste des objets à traiter est disponible dans le module « <strong>refs </strong>». Elle peut être simplement récupérée via l’appel à la fonction « <em><strong>refs.get_all_items() </strong></em>».</li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-80a4-ad59-efaff29efbb2" class="bulleted-list"><li style="list-style-type:disc">Le seuil en deçà duquel un objet est écarté de la vente est présent sous la forme d’une constante : <em><strong>refs.MIN_PRICE</strong></em>,</li></ul></div><div style="display:contents" dir="auto"><ul id="31ea8a46-642a-80ac-a901-e98bbec87cb6" class="bulleted-list"><li style="list-style-type:disc"><strong>Créer au préalable une fonction</strong> atomique <em>accept_item (item:Item) </em>qui renvoie True si l’Item spécifié en argument remplit la condition de prix, et False sinon. Cette fonction devra être utilisée dans la boucle,</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="31ea8a46-642a-801f-b15a-c79bb853d61d" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">accept_item (item:Item) -&gt; bool</code></pre></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-80f1-8142-fd7124121a10" class="block-color-orange bulleted-list"><li style="list-style-type:disc">Le test du code se fait simplement, en exécutant le fichier e1_filtre.py.</li></ul></div><div style="display:contents" dir="auto"><h3 id="31ba8a46-642a-80e5-976e-c9841203ba82" class="">Partie B</h3></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8027-be31-c006c23c6777" class=""><mark class="highlight-pink_background">Tâche à réaliser : </mark><mark class="highlight-default_background">d</mark>ans le <strong>fichier fp_workshop1/e1_filtre.py</strong>, implémenter la méthode <code><strong>filter_items_with_filter</strong></code>. Cette fonction a également pour mission d&#x27;implémenter la mise en œuvre du filtre mais cette fois <strong><span style="border-bottom:0.05em solid">SANS </span></strong><strong>utiliser les concepts de boucle et de condition</strong>. En lieu et place, nous souhaitons faire appel à la fonction native <code><strong>filter</strong></code>.</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8082-8762-e44c6d98e3eb" class="">Cette fonction native admet deux arguments :</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8090-be64-c6ca5a31cca9" class="">1. <em><mark class="highlight-blue"><strong>function </strong></mark></em>: le premier est une fonction qui sera appliquée à chaque élément à traiter. Cette fonction doit renvoyer un booléen qui vaudra True si l&#x27;élément souscrit aux conditions du filtre, et False sinon.</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-808d-8f54-e76a85425b7d" class="">2. <em><mark class="highlight-pink"><strong>iterable</strong></mark></em>: le second argument est une itérable qui indique tous les éléments à traiter.</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80ab-88c3-e6314dca619a" class="">Elle s&#x27;invoque comme suit : </p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="31ba8a46-642a-806f-9b49-c4a09331955b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">    filter(function, iterable)</code></pre></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8001-b0e9-f238ddf095d6" class="">Elle<strong> renvoie un objet &#x27;filtre&#x27;</strong> qui contient tous les éléments qui satisfont à la condition de filtrage vérifiée par la fonction. <strong>Cet objet est lui-même un itérable</strong>, et pourra donc être parcouru. Attention toutefois, il n&#x27;est pas une liste (list) et devra donc être converti.</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80af-893f-eef48c0975dd" class="">Exemple :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="31ea8a46-642a-80f8-a499-fbff6cb251fe" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">def is_even(number):
+     return number % 2 == 0
+list(filter(is_even, [1, 3, 10, 45, 6, 50]))
+
+# resultat : 
+[10, 6, 50]</code></pre></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8037-b897-cecd2dbb4539" class="">La fonction <em><code>filter_items_with_filter</code></em> à implémenter répond au même principe d&#x27;usage que son homologue &quot;classique&quot; développée précédemment : elle admet en entrée une liste d&#x27;objets à filtrer,<br/>et produit en sortie une nouvelle liste composée uniquement des objets remplissant la condition souhaitée. La liste fournie en argument ne doit donc pas être impactée, et la liste résultat ne doit pas altérer l&#x27;ordre des objets tel que trouvé dans la liste initiale.</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80cd-95f1-cbfe23e611d2" class="">Le résultat doit être identique à celui produit par la fonction <em><code>filter_items_classic</code></em>.</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8010-8995-e3ff0368b438" class="">En pratique :</p></div><div style="display:contents" dir="auto"><ul id="31ea8a46-642a-8080-a0a5-f7e6a591bf51" class="bulleted-list"><li style="list-style-type:disc">Utiliser la fonction <em><code>accept_item (item:Item) -&gt; bool</code></em> en tant qu’argument de la fonction <em><code>filter</code></em><em> </em>pour permettre à cette dernière d’appliquer le filtre aux Items à taiter,</li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-805a-91aa-c0a244587e8c" class="block-color-orange bulleted-list"><li style="list-style-type:disc">Le test de votre code se fait simplement, en exécutant le fichier e1_filtre.py.</li></ul></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8041-b235-c5b09914571e" class=""><strong>Partie C - Les fonctions lambda</strong></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80bb-ac18-f0224d3dc058" class="">Les <strong>fonctions lambda</strong> peuvent se révéler utiles en épargnant au développeur la déclaration d’une fonction spécifique dans des cas simples. Pour plus de détail sur ce sujet, consulter la rubrique relative aux <a href="Notions%20cl%C3%A9s/Fonction%20lambda%2031ea8a46642a80479c46d6f63f158137.html">fonctions lambda</a>.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80a0-acd0-f53bcc2f3bc6" class=""><mark class="highlight-pink_background">Tâche à réaliser : </mark> dans le <strong>fichier fp_workshop1/e1_filtre.py</strong>, implémenter la méthode <code><strong>filter_items_with_filter_and_lambda</strong></code>. À l’image de <code><strong>filter_items_with_filter</strong></code>, cette fonction a également pour mission d&#x27;implémenter la mise en œuvre du filtre avec la fonction native <code><strong>filter</strong></code>. La différence est que nous souhaitons maintenant ne plus faire appel à une fonction qui réalise explicitement le filtre, mais remplacer celle-ci par une fonction lambda.</p></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-80d7-b2ba-f1fa4b6e83c6" class="">Partie D - Les listes en compréhensions</h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-800d-a897-fca939bbefb3" class="">Une alternative au code que nous avons choisi d’implémenter jusqu’ici serait de faire appel aux listes en compréhension. Dans cette partie, nous nous proposons de mettre en œuvre cette variante. Les listes en compréhension sont un outil mis à disposition par le langage pour créer des listes de façon plus concise et efficace. Plus précisément, Python propose une mécanique native permettant de créer une liste à partir d’un itérable en appliquant à chaque élément de ce dernier une transformation et/ou un filtre. Pour plus de détail sur les listes en compréhension, consulter la rubrique “<a href="Notions%20cl%C3%A9s/Liste%20en%20compr%C3%A9hension%2031ea8a46642a800f9f31fe7c95b9d3a4.html">Listes en compréhension</a>”.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8057-aac7-fa2224dcfe2f" class=""><mark class="highlight-pink_background">Tâche à réaliser : </mark> dans le <strong>fichier fp_workshop1/e1_filtre.py</strong>, implémenter la méthode <strong>filter_items_classic.</strong></p></div><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-80dc-8919-fc80f3176cd7" class="">Résumé et prolongements</h2></div><div style="display:contents" dir="auto"><h3 id="31ea8a46-642a-8014-b7b9-e0c9df62d5c4" class="">Résumé</h3></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80da-8339-d4438d014f10" class="">L’itération sur une ensemble d’items à traiter peut se faire autrement qu’à travers une boucle : Python propose nativement ou via des bibliothèques dédiées des outils puissants qui permettent de réaliser des actions sur des objets Itérables.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80e8-a815-c5f717f4fd61" class="">La fonction <code>filter</code> est l’un de ces outils. Elle admet deux arguments : le premier est la fonction à appliquer à chaque item à traiter, le second est l’objet Iterable lui-même.</p></div><div style="display:contents" dir="auto"><h3 id="31ea8a46-642a-80d9-8429-ee04ea0a7c74" class="">Vers la programmation fonctionnelle</h3></div><div style="display:contents" dir="auto"><p id="31ea8a46-642a-809a-966e-caf1bc6bff3f" class=""><em><strong>Les fonctions d’ordre supérieur</strong></em></p></div><div style="display:contents" dir="auto"><p id="31ea8a46-642a-80d0-8633-e39703601200" class="">La fonction native <code>filter</code>, comme nous venons de le voir, utilise à titre d’argument une autre fonction afin de déterminer si les éléments à traiter sont ou non conformes aux conditions exigées par le filtre. De par cette particularité, la fonction <code>filter</code><em> </em>est dite d’ordre supérieur. Cette notion est une notion clé de la programmation fonctionnelle. <a href="Notions%20cl%C3%A9s/Fonction%20d%E2%80%99ordre%20sup%C3%A9rieur%2031ea8a46642a808581a5e0e9546bdb7f.html">Pour plus de détail sur ce sujet, cliquer ici</a>.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-809c-b385-de83dd062970" class=""><em><strong>Les fonctions pures</strong></em></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8082-8740-c9aca6ec6d2b" class="">Notre fonction <code>accept_item</code> admet un argument en entrée, qu’elle n’altère pas lors de son exécution, ni ne produit de modification sur d’autres objets ailleurs dans le code. Le résultat qu’elle fournit ne dépend que de cette entrée et il est donc prédictible en fonction de cette dernière. Cette fonction peut être qualifiée de “fonction pure”. Ce type de fonction est abondamment utilisé en programmation fonctionnelle. Pour en savoir plus à ce sujet, consulter la rubrique “<a href="Notions%20cl%C3%A9s/Fonction%20pure%20320a8a46642a80f3a0eec6007e743eb4.html">Des fonctions pures</a>”.</p></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-802e-9164-cb6c47ff6cbb" class="">Autres prolongements</h3></div><div style="display:contents" dir="auto"><p id="31ea8a46-642a-805e-88e8-daee88d106a9" class=""><em><strong>Typage Duck</strong></em></p></div><div style="display:contents" dir="auto"><p id="31ea8a46-642a-80c5-9bfc-ef090a696353" class="">La fonction <code>filter</code> que nous avons utilisée lors de cette étape renvoie un iterable. Vous pourrez noter que cet objet résultat n’est pas une liste, ce n’est pas non plus une structure classique Python telle que les ensembles, les sets, etc... Pour autant, c’est quand-même un itérable et pour qu’il soit qualifié de tel, ce n’est pas sa classe qui nous guide, mais son <strong>comportement</strong>. Dans notre cas en effet, il suffit que l’objet propose la méthode __next<strong>__</strong>()  qui renvoie<strong> </strong>l’élément suivant dans le flux pour qu’il soit considéré comme un itérable<strong>. S’appuyer comme nous venons de le faire sur les attributs et méthode d’un objet pour le rattacher à une typologie, c’est faire du typage Duck. </strong>Pourquoi cette désignation ? Elle est tirée du test du canard attribué à James Whitcomb Riley : “S&#x27;il ressemble à un canard, nage comme un canard et cancane comme un canard, alors c&#x27;est probablement un canard.” </p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8091-b010-d697233884df" class="">Guidé par cette façon de voir, nous pouvons simplement essayer d&#x27;appeler la méthode dont vous avez besoin au lieu de vérifier si un objet est une instance d&#x27;une classe spécifique avec <code>isinstance()</code>.<br/>Si l&#x27;objet peut exécuter l&#x27;action, tout fonctionne parfaitement. Cela simplifie le code et favorise la création de systèmes plus découplés et dynamiques.</p></div><div style="display:contents" dir="auto"><p id="332a8a46-642a-8081-bf21-e7c10314c9f1" class="">Notons enfin que le typage Duck n’est pas propre à la programmation fonctionnelle, mais plutôt aux langages à typage dynamique tels Python. Pour aller plus loin au sujet du typage Duck  : <a href="https://fr.python-3.com/?p=3407">https://fr.python-3.com/?p=3407</a></p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-802b-9abb-cf01fb388829" class=""><a href="Contexte%2031ba8a46642a805f9ccdfc26ae973b45.html">&lt;&lt; Page précédente </a>                                 <a href="../L%E2%80%99atelier%20du%20%C2%AB%20Vide%20grenier%20%C2%BB%2031ba8a46642a80cabcf8dd7e54e2723e.html">Accueil</a>                                                     <a href="Etape%202%20-%20R%C3%A9%C3%A9valuation%20des%20prix%20(map)%2031ba8a46642a80fb869becfbb5a7e7b2.html">Page suivante &gt;&gt;</a></p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80d8-b084-d9d4976e62ac" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

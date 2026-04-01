@@ -1,0 +1,865 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Itérateurs (Iterator)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="31ea8a46-642a-80c9-8063-f321c588219b" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="It%C3%A9rateurs%20(Iterator)/XpioMaTEz-2335294617.png"/></div><h1 class="page-title" dir="auto">Itérateurs (Iterator)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="320a8a46-642a-80e2-a7e3-d1e2b5ded34f" class="block-color-teal_background">Définition</h1></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80b7-b616-e849b76efc2b" class="">Un itérateur est un objet à travers lequel il est possible de parcourir une collection d’éléments en accédant à ces derniers les uns après les autres.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-800c-9414-e57419dda642" class="">Un objet Python est considéré comme un itérateur lorsqu&#x27;il implémente deux méthodes spécifiques connues sous le nom de protocole itérateur : </p></div><div style="display:contents" dir="auto"><div id="320a8a46-642a-805f-8961-ffe9e4d82eda" class="column-list"><div style="display:contents" dir="auto"><div id="320a8a46-642a-805e-afff-eed3983b9f78" style="width:25%" class="column"><div style="display:contents" dir="auto"><p id="320a8a46-642a-802c-8980-cac25af260fe" class="">__iter()__</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8005-b682-ebebd019e415" class="">__next()__</p></div></div></div><div style="display:contents" dir="auto"><div id="320a8a46-642a-808b-9715-fad3a332982c" style="width:175%" class="column"><div style="display:contents" dir="auto"><p id="320a8a46-642a-807e-adb7-d9c43531c1a3" class="">Appelée pour initialiser l&#x27;itérateur. Elle doit renvoyer un objet itérateur.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8092-b2cc-f50266bed5d9" class="">Appelée pour itérer sur l&#x27;itérateur. Elle doit renvoyer la valeur suivante dans le flux de données.  La méthode lève une exception <em>StopIteration </em>lorsqu&#x27;il n&#x27;y a plus d&#x27;éléments disponibles dans le flux de données. Cette exception mettra fin à l&#x27;itération. </p></div></div></div></div></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8059-8335-f82a28168977" class=""><em>Note : certains itérateurs peuvent être infinis.</em></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-808d-9dd6-e38e866e4f81" class="">Stricto sensu, il n’est pas possible de demander à l’itérateur de fournir l’élément précédent, pas plus que de le réinitialiser ⇒ une fois qu’il est parcouru, il n’est plus utilisable.</p></div><div style="display:contents" dir="auto"><h1 id="320a8a46-642a-80bd-9f8c-ebac16904eba" class="block-color-teal_background"><strong>Comment obtenir un itérateur</strong></h1></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-8080-a82b-c29e4438eebc" class="">A partir d’un objet compatible et la fonction <mark class="highlight-yellow_background"><code><strong>iter</strong></code></mark><code>()</code></h2></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80e6-9f52-e917e69e35ff" class="">Un certain nombre d’objets natif en Python permettent de créer des itérateurs :</p></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-80a0-b266-cebcb3bd025b" class="bulleted-list"><li style="list-style-type:disc">Les listes,</li></ul></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-8027-942d-c545c4d6b199" class="bulleted-list"><li style="list-style-type:disc">Les dictionnaires,</li></ul></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-80fc-ad70-dcab8641bc1a" class="bulleted-list"><li style="list-style-type:disc">Les tuples,</li></ul></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-809a-90f5-fb14fcaba28a" class="bulleted-list"><li style="list-style-type:disc">Les ensembles,</li></ul></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-80ac-9637-d1d5f6f3eef7" class="bulleted-list"><li style="list-style-type:disc">Les chaînes de caractères</li></ul></div><div style="display:contents" dir="auto"><blockquote id="320a8a46-642a-8001-a611-d3c6b32f7a4f" class="block-color-yellow_background">Pour construire un itérateur à partir d’un objet O compatible : <mark class="highlight-blue"><code><strong>iter(object)</strong></code></mark></blockquote></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8004-897c-e01305f34abe" class="">Note : le langage effectue automatiquement la conversion des objets compatibles en itérateurs dans certains cas d’usage précis : </p></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-80f8-9078-db3e5b691d9f" class="bulleted-list"><li style="list-style-type:disc">Le fait de placer un objet compatible après le mot clé <code>in</code> d’une boucle <code>for</code> dispense de faire appel à  la fonction <code>iter</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-8015-9428-e9e4be252d66" class="bulleted-list"><li style="list-style-type:disc">Le fait d’utiliser un objet compatible en tant qu’argument de type itérable d’une fonction</li></ul></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-801f-aaf3-d71e29d62894" class="">Depuis une <mark class="highlight-yellow_background">liste</mark></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-80ad-be8e-d06c767c79de" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">L = [1, 2, 3]
+
+# utilisation d’un itérateur
+iterator = iter(L)
+print(next(iterator)) # 1
+print(next(iterator)) # 2
+print(next(iterator)) # 3
+# il n’y a plus rien à itérer, la prochaine utilisation de next provoque une erreure
+# print(next(iterator))
+
+# Utilisation de l’itérateur avec un for
+iterator = iter(L)
+for i in iterator:
+    print(i)
+
+# le type de L permet de se passer de l’itérateur
+for l in L:
+    print(l)</code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-802a-9f37-dec485cb9257" class="">Depuis un <mark class="highlight-yellow_background">dictionnaire</mark></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80ce-94fd-e3fc12cfe3cb" class="">Appeler <code><a href="https://docs.python.org/fr/3/library/functions.html#iter">iter()</a></code> sur un dictionnaire renvoie un itérateur qui parcourt l&#x27;ensemble de ses clés.<br/>Exemple :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-809a-b0ad-ebd88bb98810" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">&gt;&gt;&gt; scores= {&#x27;adeline&#x27;: 29, &#x27;rolland&#x27;: 12, &#x27;laure&#x27;: 42} 
+&gt;&gt;&gt; for name in scores:
+…     print (name, scores[name])
+
+adeline 29
+rolland 12
+laure 42</code></pre></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8039-b1b2-eb147ad7d953" class="">Notes : </p></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-80a8-a9fe-f75ddf92aff6" class="bulleted-list"><li style="list-style-type:disc">Si l’on souhaite un itérateur sur les valeurs, utiliser la méthode <code><a href="https://docs.python.org/fr/3/library/stdtypes.html#dict.values">values()</a></code>,</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="332a8a46-642a-80d5-a0a5-ec922fdd6da3" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">for score in scores.values():
+    print(score)</code></pre></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-80bd-b59b-e45a966f63ce" class="bulleted-list"><li style="list-style-type:disc">Si l’on souhaite plutôt obtenir un itérateur sur les paires clé/valeur du  dictionnaire, utiliser la méthode <code><a href="https://docs.python.org/fr/3/library/stdtypes.html#dict.items">items()</a></code> </li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="332a8a46-642a-8081-927c-efbb2f9faee4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">for item in scores.items():
+    name = item[0]
+    score = item[1]
+    print(name, score) </code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-80f0-ada2-f82a645ac38b" class="">Depuis un <mark class="highlight-yellow_background">ensemble</mark></h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-8046-b3c0-fd7d4fdd62c2" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">S = {2, 3, 5, 7, 11, 13}
+for i in S:
+  print(i)</code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-80ec-b807-f0f2c7757fb3" class="">Depuis une chaîne de caractères</h3></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="332a8a46-642a-80e2-b341-ded48a4dc457" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">chaine = &quot;toto à l&#x27;armée&quot;
+for caractere in chaine:
+    print(caractere)</code></pre></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-8094-b942-d38e41d43786" class="">A partir d’une <mark class="highlight-yellow_background">fonction génératrice</mark></h2></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8087-a081-e78fc62f1ab3" class="">Une<a href="https://www.notion.so/2dd12fc9ae5e80e0b586db4d5d9700bc?pvs=21"> fonction génératrice</a>, par définition, créé <strong>un objet générateur qui implémente le protocole d’itération, donc un itérateur.</strong></p></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-8015-b381-db56d6c909e6" class="">A partir d’une<mark class="highlight-yellow_background"> expression génératrice</mark></h2></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-809a-af7a-c2001636c306" class="">Une “<a href="https://www.notion.so/2da12fc9ae5e8071bbf6fa524d71cd2f?pvs=21">expression génératrice</a>” est une <strong>expression concise qui permet de créer un itérateur.</strong></p></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-803c-b730-d68e6414c46b" class="">A partir de fonctions natives ou issues de bibliothèques Python</h2></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-806f-ba91-f7d8baa025c5" class="">Fonction <code>range</code> </h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80f5-a636-e8b9e274615d" class="">Cette fonction renvoie un itérateur d’entiers. Ces derniers commencent à 0 par défaut, jusqu’à la limite spécifiée exclue par pas de 1 par défaut.<br/><br/>Syntaxe :<br/>range<em>(start, stop, step</em>)<br/>  </p></div><div style="display:contents" dir="ltr"><table id="320a8a46-642a-80cc-96dc-fda1cb082259" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="320a8a46-642a-8049-8b5e-d41d65f5fbc2"><td id="zwf@" class=""><em>start</em></td><td id="FBRB" class="" style="width:752px">Optional. An integer number specifying at which position to start. <br/>    Default is 0</td></tr></div><div style="display:contents" dir="ltr"><tr id="320a8a46-642a-805e-8214-f2ca5e4f3e2d"><td id="zwf@" class=""><em>stop</em></td><td id="FBRB" class="" style="width:752px">Required. An integer number specifying at which position to stop (not <br/>    included).</td></tr></div><div style="display:contents" dir="ltr"><tr id="320a8a46-642a-80ea-8674-cbb85062b947"><td id="zwf@" class=""><em>step</em></td><td id="FBRB" class="" style="width:752px">Optional. An integer number specifying the incrementation. Default is 1</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8052-b547-f3e8406d227d" class="">Exemple :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-8020-a1e9-d0ed3c4e5c36" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">x = range(3, 6)
+for n in x:
+  print(n) </code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8061-b9bd-e3b7ec00a696" class="">Fonction <code>itertools.count</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-803f-8dc0-f5547e119245" class="">Cette fonction renvoie un itérateur infini de nombres régulièrement espacées à partir d’un entier de départ (inclu). Vous pouvez spécifier la valeur de départ (par défaut, 0) et l&#x27;intervalle entre les nombres (par défaut, 1).</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-806f-8d71-e59e1fb46c0c" class="">Syntaxe :</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-808c-9d71-e5e4720f07af" class="">itertools.count(<em>start=0</em>, <em>step=1</em>)<br/><br/>Equivalent à :</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8027-9d46-f4071826fd57" class="">def count(start=0, step=1):<br/>  n = start <br/>  while True:<br/>    yield n<br/>    n += step</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80bf-aa13-c42f02344409" class="">Exemple</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80e7-a878-ccffa04c2fba" class="">itertools.count() =&gt;<br/>0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...<br/>itertools.count(10) =&gt;<br/>10, 11, 12, 13, 14, 15, 16, 17, 18, 19, ...<br/>itertools.count(10, 5) =&gt;<br/>10, 15, 20, 25, 30, 35, 40, 45, 50, 55, ...</p></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8022-897f-e02934466306" class="">Fonction <code>itertools.repeat</code> </h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8072-9e50-fb7a7000e555" class="">Cette fonction renvoie l&#x27;élément passé en argument <em>n</em> fois ou répète l&#x27;élément à l&#x27;infini si <em>n</em> n&#x27;est pas spécifié.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80ed-8960-f5bde83164af" class=""><br/>Syntaxe :</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8094-9c31-d4093a306b69" class="">itertools.repeat (elem, [n])</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-801c-a812-c4935112963a" class="">Exemple :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-804f-8e86-d777e4e3356d" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">itertools.repeat(&#x27;abc&#x27;) # =&gt; abc, abc, abc, abc, abc, abc, abc, abc, abc, abc, ...
+itertools.repeat(&#x27;abc&#x27;, 5) # =&gt; abc, abc, abc, abc, abc</code></pre></div><div style="display:contents" dir="auto"><h1 id="320a8a46-642a-80c0-8872-f29d4fe7595f" class="block-color-teal_background">Usages</h1></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-8009-9213-d466884398b4" class="">Parcourir itérativement des données pour action unitaire sur chacune d’entre elles</h2></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-80ba-85cb-dad80ebd443f" class="">Avec le mot clé <code>for</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8046-82b8-f73281537d0d" class="">Classiquement, il est possible de faire appel à une itération explicite via le mot clé <code><strong>for</strong></code>, selon la syntaxe de base :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-808a-9c8f-e1bde7914d04" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">// Soit iterator, un itérateur
+for i in iterator:
+    print(i) // Traitement unitaire</code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-80d3-809a-c440cfc1c161" class="">Avec la fonction native <code>map</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8051-8e37-f4beb2b55d90" class=""><br/>La fonction <code>map()</code> est un<strong> utilitaire Python intégré</strong> qui a<strong>pplique une fonction spécifiée à chaque élément d&#x27;un itérable</strong> et <strong>renvoie un </strong><mark class="highlight-purple"><strong>itérateur</strong></mark><mark class="highlight-purple"> </mark>avec les résultats transformés.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8059-94ab-dfb0773988b9" class="">Cette fonction nécessite au moins deux paramètres : une fonction appelable et un itérable.<br/><br/><code>resultat = map(fonction, iterable, ...)</code></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8086-887c-fdebb8118c84" class="">Exemple :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-80ed-b86f-f0eafa280b80" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">def carre(x):
+  return x**2
+
+nombres = [1, 2, 3, 4, 5] // Création de liste &quot;nombres&quot;
+resultat = map(carre, nombres) // Application de la fonction &quot;carre&quot; successivement à chacun des éléments de la liste
+
+print(resultat) // &lt;map object at 0x000002342F474040&gt;
+print(list(resultat)) // [1, 4, 9, 16, 25]
+</code></pre></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-808b-bd47-e6ee76ddcaa0" class=""><code>map()</code>utilise l&#x27;<strong>évaluation paresseuse</strong>. Depuis Python 3, elle renvoie un objet <strong><span style="border-bottom:0.05em solid">map</span></strong> qui est un itérateur fournissant des valeurs à la demande (par opposition à l&#x27;évaluation enthousiaste qui calcule tout à l&#x27;avance) : le calcul de l’élément courant est effectué seulement au moment où l’itération correspondante est invoquée, ce qui permet d&#x27;économiser de la mémoire pour les grands ensembles de données. </p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-800c-9b69-ed49a5bf13eb" class="">Avantage : une gestion plus fluide des ensembles de données volumineux sans erreurs « Out of Memory ». </p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80f4-a74c-fb466a3af16b" class="">Inconvénient : si l’on souhaite travailler avec des listes, des tuples, le résultat de la fonction <code>map</code> doit être converti explicitement.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-803e-99c6-d76d9b4e7574" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">words = [&#x27;python&#x27;, &#x27;data&#x27;, &#x27;science&#x27;]
+# Converts map object to list
+lengths = list(map(len, words))
+print(lengths) // [6, 4, 7]</code></pre></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80f4-816a-f57ee846c2e6" class="">Variante : <code>itertools.starmap(</code><em><code>function</code></em><code>, </code><em><code>iterable</code></em><code>)</code> <br/>Dans ce cas, nous supposons que l&#x27;itérable renvoie une séquence de <em>n</em>-uplets et appelle <em>func</em> en utilisant tous les <em>n</em>-uplets comme arguments :<br/>À utiliser à la place de la fonction <code><a href="https://docs.python.org/fr/3/library/functions.html#map">map()</a></code>quand nous devons traiter des arguments fournis sous forme de tuples.</p></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-80da-a974-fd13a89dfb4e" class="">Sélectionner un sous-ensemble d’éléments qui vérifient des conditions données</h2></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8032-870d-d869c998544b" class="">Avec la fonction native <code>filter</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80ce-bbc2-c109f4352ecb" class="">Cette fonction<strong> renvoie un </strong><mark class="highlight-purple"><strong>itérateur </strong></mark>sur l&#x27;ensemble des éléments de la séquence qui vérifient une condition donnée, évaluée par une fonction fournie en argument (prédicat).</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-808d-8a49-f869f132de4f" class="">Exemple :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-8005-931f-e4c17a8d26da" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">def is_even(x):
+    return (x % 2) == 0
+
+list(filter(is_even, range(10))) # =&gt; [0, 2, 4, 6, 8]
+</code></pre></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-804a-93f3-e3e63e96a1a8" class="">Restriction : la fonction utilisée ici à titre de prédicat ne doit admettre qu’un seul argument.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8089-a1f0-d560fa0bdec2" class="">Note : la fonction <code><a href="https://docs.python.org/fr/3/library/itertools.html#itertools.filterfalse">itertools.filterfalse(predicate, iter)</a></code> existe et constitue l&#x27;opposé de <code><a href="https://docs.python.org/fr/3/library/functions.html#filter">filter()</a></code> ; elle renvoie tous les éléments pour lesquels le prédicat est faux.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="332a8a46-642a-8029-a3fa-cd6e13812381" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">itertools.filterfalse(is_even, itertools.count()) # =&gt; 1, 3, 5, 7, 9, 11, 13, 15, ...</code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-800c-838a-d8f5436b0166" class="">Avec la fonction <mark class="highlight-purple"><code>itertools</code></mark><code>.takewhile</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-805c-b925-d07df31765db" class="">Cette fonction renvoie les éléments de l&#x27;itérateur tant que ceux-ci vérifient le prédicat. Dès lors que le prédicat renvoie faux, l&#x27;itération s&#x27;arrête.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8037-bf30-dd831f07dab3" class="">Syntaxe</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-809e-9938-f6526f4dc583" class=""><code>itertools.filterfalse(</code><em><code>predicate</code></em><code>, </code><em><code>iterable</code></em><code>)</code><br/><br/>Exemple</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-8010-a31c-f11fb0084fd3" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">def less_than_10(x):
+    return x &lt; 10
+
+itertools.takewhile(less_than_10, itertools.count()) # =&gt; 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+
+itertools.takewhile(is_even, itertools.count()) # =&gt; 0</code></pre></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8000-838c-c1a38dc0e215" class="">A peu près équivalent à</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-80c8-8485-e8e6d2e17f24" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">def takewhile(predicate, iterable):
+  # takewhile(lambda x: x&lt;5, [1,4,6,3,8]) → 1 4
+  for x in iterable:
+    if not predicate(x):
+      break
+    yield x</code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8092-8e2a-e2f7b8ed96ca" class="">Avec la fonction <mark class="highlight-purple"><code>itertools</code></mark><code>.compress</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8001-99bb-d10bf99caad8" class=""><br/>Cette fonction prend un itérateur <em><code>data</code></em> et un itérateur <em><code>selectors</code></em> et renvoie les éléments de <em><code>data</code></em> pour lesquels l&#x27;élément correspondant de <em><code>selectors</code></em> est évalué à vrai. L&#x27;itération s&#x27;arrête lorsque l&#x27;un des deux itérateurs est épuisé :<br/>Syntaxe</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8058-99fa-cffaee14886f" class=""><code>itertools.compress(</code><em><code>data</code></em><code>, </code><em><code>selectors</code></em><code>)</code><br/><br/>Exemple</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-8079-8957-e13c62078a9f" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">itertools.compress([1, 2, 3, 4, 5], [True, True, False, False, True]) # =&gt; 1, 2, 5
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8084-8478-fd46a0422514" class="">Avec la fonction <mark class="highlight-purple"><code>itertools</code></mark><code>.islice</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-802b-b6e3-e3daf1a9fac2" class=""><br/>Cette fonction renvoie une portion d’un itérateur sur des entiers. En passant seulement l&#x27;argument <em><code>stop</code></em>, il renvoie les <em><code>stop</code></em> premiers éléments. En spécifiant un indice de début, vous récupérez <em><code>stop</code></em><em> - </em><em><code>start</code></em> éléments ; utilisez <em><code>step</code></em> pour spécifier une valeur de pas. Cependant vous ne pouvez pas utiliser de valeurs négatives pour <em><code>start</code></em>, <em><code>stop</code></em> ou <em>step</em> (contrairement aux listes et chaînes de caractères de Python).<br/><br/>Syntaxe</p></div><div style="display:contents" dir="auto"><p id="332a8a46-642a-8049-8caf-c9276d2393e0" class=""><br/>Cette fonction renvoie une portion d’un itérateur sur des entiers. En passant seulement l&#x27;argument <em><code>stop</code></em>, il renvoie les <em><code>stop</code></em> premiers éléments. En spécifiant un indice de début, vous récupérez <em><code>stop</code></em><em> - </em><em><code>start</code></em> éléments ; utilisez <em><code>step</code></em> pour spécifier une valeur de pas. Cependant vous ne pouvez pas utiliser de valeurs négatives pour <em><code>start</code></em>, <em><code>stop</code></em> ou <em><code>step</code></em> (contrairement aux listes et chaînes de caractères de Python).<br/><br/>Syntaxe</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80ef-9325-d2ed3ddb6cb5" class=""><code>itertools.islice(iter, [start], stop, [step])</code></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-803f-9aa5-e307328dbed1" class="">Exemple :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="332a8a46-642a-804e-837e-cefc85d4749c" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">itertools.islice(range(10), 8) # =&gt; 0, 1, 2, 3, 4, 5, 6, 7
+itertools.islice(range(10), 2, 8) # =&gt; 2, 3, 4, 5, 6, 7
+itertools.islice(range(10), 2, 8, 2) # =&gt; 2, 4, 6</code></pre></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-8093-819f-dc671e5cf2a2" class="">Appliquer une action de masse à un ensemble de données</h2></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-80f5-b55d-e155c5809547" class="">Fonction <code>max(iterator)</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-806d-afa5-d312410f9542" class="">Renvoie le plus grand <mark class="highlight-purple">élément </mark>trouvé dans l’itérateur passé en argument .</p></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8000-a788-d839902a9e42" class="">Fonction <code>min(iterator)</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80ca-9d7d-e69324703fd5" class="">Renvoie le plus petit <mark class="highlight-purple">élément</mark> trouvé dans l’itérateur passé en argument.</p></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-809a-a640-e96dfc7e649c" class="">Opérateur  <code>in</code> (membership operator)</h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80d8-a8d4-e7e1d0591f36" class="">Renvoie <mark class="highlight-purple">True </mark>si la valeur fournie à titre d’opérande de gauche est présente dans la collection de valeurs de l’itérateur fourni à titre de l’opérande de droite. Dans le cas contraire, l’évaluation de l’expression envoie <mark class="highlight-purple">False</mark>.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-80bd-a0f5-ec515bead433" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">&gt;&gt;&gt;5 in [2, 3, 5, 9, 7]
+True</code></pre></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80da-89d5-f86e556c05ec" class=""><strong><span style="border-bottom:0.05em solid">NE PAS CONFONDRE</span></strong> le mot clé <code>in</code> quand il est ici utilisé en tant que ‘membership operator’ avec la syntaxe de la boucle <code>for</code>.  </p></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8036-9ba8-e883e0209b46" class="">Operateur <code>not in</code> (membership operator)</h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80bb-a5ea-cdbb42e1a77f" class="">Renvoie <mark class="highlight-purple">True </mark>si la valeur fournie à titre d’opérande de gauche est absente de la collection de valeurs de l’itérateur fourni à titre de l’opérande de droite. Dans le cas contraire, l’évaluation de l’expression envoie <mark class="highlight-purple">False</mark>.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-808a-a0a0-d5340fb0747d" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">&gt;&gt;&gt;5 not in [2, 3, 5, 9, 7]
+False</code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8096-ad37-da6379993cf1" class="">Fonction native <code>any</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8073-acfb-d87ac35ee8d5" class=""><br/>Renvoie <mark class="highlight-purple"><code>True</code></mark><mark class="highlight-purple"> </mark>si au moins un élément de l&#x27;itérable s&#x27;évalue comme vrai.<br/><br/>Exemple</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-8037-ba81-f50f5db6460f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">&gt;&gt;&gt; any([0, 1, 0])
+True
+&gt;&gt;&gt; any([0, 0, 0])
+False</code></pre></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80ff-a2ba-f0a81fff9b7a" class="">Fonction native <code><a href="https://docs.python.org/fr/3/library/functions.html#all">all</a></code></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80f3-8f39-d4aa610e5b0f" class="">Renvoie <mark class="highlight-purple"><code>True</code></mark><mark class="highlight-purple"> </mark>si tous les éléments de l’itérable s&#x27;évaluent comme vrai.<br/>Exemple :<br/></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-802e-b719-d8b2c5ff0e71" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">&gt;&gt;&gt; all([0, 1, 0])
+False
+&gt;&gt;&gt; all([0, 0, 0])
+False
+&gt;&gt;&gt; all([1, 1, 1])
+True
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8071-ac45-f1c38783541e" class="">Fonction native <mark class="highlight-red"><mark class="highlight-default_background"><code><a href="https://docs.python.org/fr/3/library/functions.html#sorted">sorted</a></code></mark></mark></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80aa-8779-c98322b86958" class="">Cette fonction <strong><span style="border-bottom:0.05em solid">renvoie une nouvelle </span></strong><mark class="highlight-purple"><strong><span style="border-bottom:0.05em solid">liste</span></strong></mark> triée à partir d’un iterable.</p></div><div style="display:contents" dir="auto"><p id="332a8a46-642a-8095-a26a-eccb73541c7b" class="">Syntaxe<br/>`sorted(iterable, /, *, key=None, reverse=False)`</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8038-8b89-ca9adec7683c" class="">Elle admet deux arguments optionnels : </p></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-801a-b84b-dd9a6e1c8bd8" class="bulleted-list"><li style="list-style-type:disc"><strong>key </strong>spécifie une <strong>fonction à un argument </strong>qui est utilisée pour extraire une clé de comparaison de chaque élément dans iterable (par exemple, key=str.lower). La valeur par défaut est None (comparer les éléments directement).</li></ul></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-800e-8629-c5607155a495" class="bulleted-list"><li style="list-style-type:disc"> <strong>reverse </strong>est une valeur booléenne. Si elle est définie sur True, les éléments de la liste sont triés comme si chaque comparaison était inversée.</li></ul></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8044-8fdb-cc7628a3194d" class="">Exemple :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-80ae-bf1c-ef8b9cdd39ee" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">&gt;&gt;&gt; numbers = [6, 9, 3, 1]
+&gt;&gt;&gt; numbers_sorted = sorted(numbers)
+&gt;&gt;&gt; numbers_sorted
+[1, 3, 6, 9]
+&gt;&gt;&gt; numbers
+[6, 9, 3, 1]</code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8027-8621-d27c2c46b90f" class="">Fonction <mark class="highlight-purple"><code>itertools</code></mark><code>.</code><mark class="highlight-red"><mark class="highlight-default_background"><code>groupby</code></mark></mark></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8009-893d-c8a0e13de069" class=""><br/>Cette fonction crée un <mark class="highlight-purple">itérateur </mark>qui renvoie les clés et les groupes de l&#x27;itérable passé en argument.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80b0-a8a4-fec084bb9a4f" class="">Syntaxe<br/><code>itertools.groupby(</code><em><code>iterable</code></em><code>, </code><em><code>key=None</code></em><code>)</code> </p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80d8-b109-cd4642ebcf65" class="">La clé <em>key</em> est une <strong>fonction </strong>qui fournit une clé pour chaque élément. Si <em>key</em> n&#x27;est pas spécifiée ou est <code>None</code>, elle vaut par défaut une fonction d&#x27;identité qui renvoie l&#x27;élément sans  le modifier. </p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8097-bc27-c1f8459798dc" class="">Généralement, l&#x27;itérable a besoin d&#x27;avoir ses éléments déjà classés selon cette même fonction de clé.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8053-a218-e1297a096bef" class="">L&#x27;opération de  <code><a href="https://docs.python.org/fr/3/library/itertools.html#itertools.groupby">groupby()</a></code> est similaire au filtre <code>uniq</code> dans Unix. Elle génère un nouveau groupe à chaque fois que la valeur de la fonction <em>key</em> change (ce pourquoi il est souvent nécessaire d&#x27;avoir trié les données selon la même fonction de clé).  Ce comportement est différent de celui de GROUP BY de SQL qui agrège les éléments sans prendre compte de leur ordre d&#x27;entrée.<br/></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8099-9a51-fd10177b01ea" class="">Exemple</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-804c-b8f3-d5b33f0e0ac8" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">city_list = [(&#x27;Decatur&#x27;, &#x27;AL&#x27;), (&#x27;Huntsville&#x27;, &#x27;AL&#x27;), (&#x27;Selma&#x27;, &#x27;AL&#x27;),
+             (&#x27;Anchorage&#x27;, &#x27;AK&#x27;), (&#x27;Nome&#x27;, &#x27;AK&#x27;),
+             (&#x27;Flagstaff&#x27;, &#x27;AZ&#x27;), (&#x27;Phoenix&#x27;, &#x27;AZ&#x27;), (&#x27;Tucson&#x27;, &#x27;AZ&#x27;),
+             ...
+            ]
+
+def get_state(city_state):
+    return city_state[1]
+
+itertools.groupby(city_list, get_state) =&gt;
+  (&#x27;AL&#x27;, iterator-1),
+  (&#x27;AK&#x27;, iterator-2),
+  (&#x27;AZ&#x27;, iterator-3), ...
+
+where
+iterator-1 =&gt;
+  (&#x27;Decatur&#x27;, &#x27;AL&#x27;), (&#x27;Huntsville&#x27;, &#x27;AL&#x27;), (&#x27;Selma&#x27;, &#x27;AL&#x27;)
+iterator-2 =&gt;
+  (&#x27;Anchorage&#x27;, &#x27;AK&#x27;), (&#x27;Nome&#x27;, &#x27;AK&#x27;)
+iterator-3 =&gt;
+  (&#x27;Flagstaff&#x27;, &#x27;AZ&#x27;), (&#x27;Phoenix&#x27;, &#x27;AZ&#x27;), (&#x27;Tucson&#x27;, &#x27;AZ&#x27;)</code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-8018-ba2c-d9f286ae1e5d" class="">Fonction <mark class="highlight-purple"><code>functools</code></mark><code>.</code><mark class="highlight-default_background"><code>reduce</code></mark></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80ef-b5ac-effd256d73ab" class="">Cette fonction prend les deux premiers éléments A et B renvoyés par l&#x27;itérateur et calcule <code>func(A, B)</code>. Elle extrait ensuite le troisième élément C et calcule <code>func(func(A, B), C)</code> puis combine ce résultat avec le quatrième élément renvoyé etc. jusqu&#x27;à épuisement de l&#x27;itérable. Une exception <code><a href="https://docs.python.org/fr/3/library/exceptions.html#TypeError">TypeError</a></code> est levée si l&#x27;itérable ne renvoie aucune valeur. La valeur initiale <em>initial_value</em>, si spécifiée, est utilisée comme point de départ et le premier calcul est alors <code>func(inital_value, A)</code>.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80ff-a1f0-ebdd363cae86" class="">Syntaxe<br/><code>functools.reduce(</code><em><code>function</code></em><code>, </code><em><code>iterable</code></em><code>, </code><em><code>/ </code></em><code>[, </code><em><code>initial</code></em><code>])</code><br/><br/>Exemple</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-8021-869d-eadb8c8549c2" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">import operator, functools
+functools.reduce(operator.concat, [&#x27;A&#x27;, &#x27;BB&#x27;, &#x27;C&#x27;])
+
+functools.reduce(operator.concat, [])
+functools.reduce(operator.mul, [1, 2, 3], 1)
+
+functools.reduce(operator.mul, [], 1)</code></pre></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-80bd-83ff-daa837408f14" class="">Fonction native <code>sum</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8089-a95c-c1858f737f8f" class="">Cette fonction a pour mission essentielle de calculer la somme des nombres fournis par l’itérable passé en argument.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80ff-ad30-fa77b70c1831" class="">Syntaxe<br/><code>sum(iterable [, start])</code></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80ff-a7c9-fd5b864ee5fc" class=""><code>sum()</code> est principalement destiné à fonctionner sur des valeurs numériques, mais il est également possible de l’utiliser pour concaténer des séquences telles que des listes et des tuples. Il s&#x27;agit d&#x27;une fonctionnalité intéressante que vous pouvez utiliser pour aplatir une liste de listes ou un tuple de tuples. Attention, il ,convient alors de fournir une valeur de départ appropriée.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-8049-bb7a-da14b258f70c" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">&gt;&gt;&gt; num_lists = [[1, 2, 3], [4, 5, 6]]
+&gt;&gt;&gt; sum(num_lists, start=[])
+[1, 2, 3, 4, 5, 6]
+
+&gt;&gt;&gt; # Equivalent concatenation
+&gt;&gt;&gt; [1, 2, 3] + [4, 5, 6]
+[1, 2, 3, 4, 5, 6]
+
+&gt;&gt;&gt; num_tuples = ((1, 2, 3), (4, 5, 6))
+&gt;&gt;&gt; sum(num_tuples, start=())
+(1, 2, 3, 4, 5, 6)
+
+&gt;&gt;&gt; # Equivalent concatenation
+&gt;&gt;&gt; (1, 2, 3) + (4, 5, 6)
+(1, 2, 3, 4, 5, 6)
+</code></pre></div><div style="display:contents" dir="auto"><h1 id="320a8a46-642a-809e-91db-c6fadf8457de" class="">Combiner des itérateurs</h1></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8056-b9c7-e99304caf47e" class="">Il peut être pratique d’utiliser la puissance de fonctions natives ou proposées par divers modules pour appliquer des transformations successives à un itérateur. Nous créons alors <strong>un flux partant d’un itérateur initial et dont chaque étape intermédiaire produit un itérateur servant à alimenter l’étape suivante</strong>.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8046-97da-e9c975f0a150" class="">Les fonctions qui admettent en argument un ou plusieurs itérateurs et qui retournent un itérateur sont nombreuses. En voici quelques-unes :</p></div><div style="display:contents" dir="auto"><h3 id="320a8a46-642a-807e-b28e-f27d8bbae70e" class="">Aggréger via la fonction <mark class="highlight-purple"><code><strong>chain</strong></code></mark><code>.from_iterable</code></h3></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8051-9c3c-f512094ed57c" class="">Constructeur alternatif pour <code><a href="https://docs.python.org/fr/3/library/itertools.html#itertools.chain">chain()</a></code>, cette fonction reçoit un nombre arbitraire d&#x27;itérables en entrée et les concatène, renvoyant tous les éléments du premier itérateur, puis tous ceux du second et ainsi de suite jusqu&#x27;à ce que tous les itérables aient été épuisés.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80f7-b8ea-d1d81421dcf9" class="">Exemple :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-80cd-80b5-f7d3f3e7d81e" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">chain.from_iterable([&#x27;ABC&#x27;, &#x27;DEF&#x27;]) → A B C D E F</code></pre></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-8066-bcd6-d735393f29bc" class="code code-wrap"><code class="language-HTML" style="white-space:pre-wrap;word-break:break-all">A peu près équivalent à :
+def from_iterable(iterables):
+    # chain.from_iterable([&#x27;ABC&#x27;, &#x27;DEF&#x27;]) → A B C D E F
+    for iterable in iterables:
+        yield from iterable</code></pre></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-80b8-9ae0-db33b3a670ec" class="">Transformer via la fonction <code>map</code></h2></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80a6-8f08-fa794214aec1" class="">Voir la <a href="https://www.notion.so/2da12fc9ae5e80d0b759fa1f854f6842?pvs=21">rubrique correspondante</a>.</p></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-8021-acdc-d8d4ad587177" class="">Filtrer via la fonction <code>filter</code></h2></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8018-bcf8-f56d8be2cff5" class="">Voir la <a href="https://www.notion.so/2da12fc9ae5e80d0b759fa1f854f6842?pvs=21">rubrique correspondante.</a></p></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-80e3-973d-cbfcc5470a6f" class="">Trier via la fonction <code>sorted</code></h2></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8061-9f53-e515e8d8ad0a" class="">Voir la <a href="https://www.notion.so/2da12fc9ae5e80d0b759fa1f854f6842?pvs=21">rubrique correspondante.</a></p></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-807a-afde-d0b05657ab08" class="">Extraire un sous ensemble de valeurs avec la fonction <mark class="highlight-purple"><code>itertools</code></mark><code>.islice</code></h2></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80eb-87f2-f06a732e4423" class="">Voir la <a href="https://www.notion.so/2da12fc9ae5e80d0b759fa1f854f6842?pvs=21">rubrique correspondante.</a></p></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-80a7-9c90-c97cbb481e1b" class="">Mettre à plat (flatten) une ensemble d’itérateurs avec la fonction “sum”</h2></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-806e-b327-dccfdeab8bd0" class="">Voir la <a href="https://www.notion.so/2da12fc9ae5e80d0b759fa1f854f6842?pvs=21">note correspondante.</a></p></div><div style="display:contents" dir="auto"><h1 id="320a8a46-642a-8080-9c54-dc7db93aa9b1" class="block-color-teal_background">Transformer un itérateur</h1></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-8023-9e94-fc34f32aa4f0" class="">En tuple</h2></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8030-b51a-eb331d6d9fc0" class="">Soit <em>iterator</em>, un itérateur.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-804a-94e0-e8d5d398a034" class="">t = <mark class="highlight-blue"><strong>tuple </strong></mark>(<em>iterator</em>) produit un tuple composé de tous les éléments présents dans iterator.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="320a8a46-642a-80e6-aee6-def2a42cea4b" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Exemple :
+&gt;&gt;&gt; L = [1, 2, 3]
+&gt;&gt;&gt; iterator = iter(L)
+&gt;&gt;&gt; t = tuple(iterator)
+&gt;&gt;&gt; t
+(1, 2, 3)</code></pre></div><div style="display:contents" dir="auto"><h2 id="320a8a46-642a-808b-af2b-ec3415a5856f" class="">En liste</h2></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8038-99f3-d18c921027ab" class="">Même principe que le tuple, mais avec cette fois la fonction <mark class="highlight-blue"><strong>list</strong></mark>(<em>iterator</em>).</p></div><div style="display:contents" dir="auto"><h1 id="320a8a46-642a-804a-a4a2-d591e10bccc7" class="">Sources</h1></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8052-992c-e5ce2d051521" class=""><a href="https://docs.python.org/fr/3/howto/functional.html">https://docs.python.org/fr/3/howto/functional.html</a></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80af-9c04-e101ae571961" class=""><a href="https://courspython.com/map.html">https://courspython.com/map.html</a></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-806e-a05f-ce94ef4cf420" class=""><a href="https://www.datacamp.com/fr/tutorial/python-map-function">https://www.datacamp.com/fr/tutorial/python-map-function</a></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80b2-94b9-d58bddd6090d" class=""><a href="https://docs.python.org/3/library/functions.html#sorted">https://docs.python.org/3/library/functions.html#sorted</a></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80e9-bf4c-f3916098ebca" class=""><a href="https://www.w3schools.com/python/ref_func_range.asp">https://www.w3schools.com/python/ref_func_range.asp</a></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-805f-abc9-f2dcfb78b0d7" class=""><a href="https://realpython.com/python-sum-function/">https://realpython.com/python-sum-function/</a></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80d1-bbe8-cf13d4a801ca" class=""><a href="https://realpython.com/python-iterators-iterables/">https://realpython.com/python-iterators-iterables/</a></p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

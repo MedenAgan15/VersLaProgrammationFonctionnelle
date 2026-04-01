@@ -1,0 +1,752 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Etape 6 – Calcul de la recette (reduce)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="31ba8a46-642a-8007-aad6-e4a2f57233c8" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Etape%206%20%E2%80%93%20Calcul%20de%20la%20recette%20(reduce)/openclipart-vectors-erlenmeyer-flask-147010_1920.webp"/></div><h1 class="page-title" dir="auto"><strong>Etape 6 – Calcul de la recette (reduce)</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-8093-b3ab-cf0114eecffc" class="">Notions visées</h2></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-80f6-a40b-c4d106239a19" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">La fonction </mark><mark class="highlight-teal"><code>reduce</code></mark><mark class="highlight-teal">, </mark></li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-80e2-aaf8-fb3b1e286196" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">La librairie </mark><mark class="highlight-teal"><code>array</code></mark><mark class="highlight-teal">,</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-8057-9faa-e5813d5aefb8" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">La </mark><mark class="highlight-teal"><strong>récursivité</strong></mark></li></ul></div><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-80b8-9784-e485c09d7695" class="">Contexte</h2></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8031-97d1-de5c09e5f639" class=""><mark class="highlight-blue">La vente a eu lieu et les affaires ont été profitables aux trois amis. Le prix auquel chaque objets a été vendu est connu et a été consigné de sorte que, désormais, il devrait être possible de déterminer la recette de chacun des vendeurs.</mark></p></div><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-8087-9f02-dda3840c7e29" class="">Objectif</h2></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-804a-af3d-d19c2f3818ff" class="">Implémenter la fonction qui, à partir de la liste des items, calcule la recette de chaque vendeur. Pour cela, on s&#x27;appuiera sur <code><strong>refs.get_revenue(item)</strong></code>, qui indique le prix auquel l&#x27;objet a été vendu, et <code>item.seller</code>, qui indique quel est le vendeur de l&#x27;objet. </p></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-80dc-90f8-eee5c4c295ae" class=""><mark class="highlight-red">Le résultat devra être présenté sous la forme d&#x27;</mark><mark class="highlight-red"><strong>un tableau de trois éléments</strong></mark><mark class="highlight-red">, chacun d&#x27;eux contenant la recette d&#x27;un des vendeurs.</mark></p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-805f-9581-ccd5b2e582a9" class="">Concrètement :</p></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-8045-9692-e9486cd79bbc" class="bulleted-list"><li style="list-style-type:disc">L&#x27;indice de l&#x27;élément associé à un vendeur donné est accessible simplement par la fonction :<br/><code>refs.Seller.</code><code><strong>get_index(</strong></code><code>item.seller</code><code><strong>)</strong></code>. <em>Par exemple, l’index du vendeur “A” est 0</em>.</li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-8008-a692-dc1152376885" class="bulleted-list"><li style="list-style-type:disc">La notion de tableau sera traitée à travers <strong>la librairie </strong><code>array</code><strong> </strong>de Python. On trouvera dans la page ci-après plus d&#x27;information sur les tableaux Python :<br/><a href="https://docs.python.org/3/library/array.html">https://docs.python.org/3/library/array.html</a></li></ul></div><div style="display:contents" dir="auto"><ul id="32da8a46-642a-807d-8d94-d515564328a2" class="bulleted-list"><li style="list-style-type:disc">Commencer par créer la fonction qui assure l’ajout du revenu d’un item donné au revenu du vendeur correspondant. Celle-ci admet donc en argument : le tableau général contenant le revenu actuel de chaque vendeur, l’item dont on souhaite ajouter le revenu à ce tableau.</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="32da8a46-642a-803d-8266-dfcd27f0ba1b" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">_add_item (result:array, item:Item) -&gt; array:</code></pre></div><div style="display:contents" dir="auto"><h3 id="31ba8a46-642a-8009-a71d-db0710300a65" class="">Partie A - Implémentation avec boucle et tests</h3></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-800d-b5ff-db7d3874a987" class="">Dans le fichier <strong>fp_workshop1/e6_reduce.py</strong>, implémenter la méthode <code>compute_revenue_classic</code>  en utilisant un algorithme faisant appel aux boucles et aux conditions.</p></div><div style="display:contents" dir="auto"><h3 id="31ba8a46-642a-80ca-8611-dc18694c725a" class="">Partie B - Implémentation avec <code>functools.reduce</code></h3></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80f7-8a81-e035be2ed5e0" class="">Dans le fichier <strong>fp_workshop1/e6_reduce.py</strong>, implémenter la méthode <code>compute_revenue_studied</code>. Il convient ici de se passer complètement de la notion de boucle, et de faire appel à la fonction native <code>functools.</code><code><strong>reduce</strong></code> pour obtenir le même résultat que précédemment.</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80f7-b82d-d2f5f43e0167" class="">On pourra trouver dans la page ci-après plus d&#x27;indications sur cette fonction :<br/><a href="https://www.datacamp.com/fr/tutorial/python-reduce-complete-guide">https://www.datacamp.com/fr/tutorial/python-reduce-complete-guide</a>.</p></div><div style="display:contents" dir="auto"><h3 id="31ba8a46-642a-8084-85e7-e6f5b5fa7289" class="">Partie C - Implémentation avec récursivité</h3></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-804f-9c01-c9ea0f5dfcd4" class="">Nous souhaiterions aborder maintenant le problème sous un autre angle, en faisant cette fois appel à la notion de récursivité pour trouver la solution. </p></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-80a5-a3b0-c8335e43ce52" class="">La récursivité est un concept qui fait référence à lui-même pour se définir.</p></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-8046-b1b0-d5d645aaf568" class="">Les poupées russes sont une excellente métaphore de la récursivité. il s’agit de poupées identiques les unes aux autres, à ceci près qu’elles ne sont pas de même taille. Ces poupées s&#x27;ouvrent par ailleurs et contiennent en leur sein une autre poupée russe. La poupée à l&#x27;intérieur est de plus en plus petite jusqu&#x27;à ce que l’on arrive au plus petit enfant, qui ne s&#x27;ouvre pas. </p></div><div style="display:contents" dir="ltr"><figure id="32da8a46-642a-80f1-af1c-d9e7b2551b53" class="image"><a href="Etape%206%20%E2%80%93%20Calcul%20de%20la%20recette%20(reduce)/image.png"><img style="width:458px" src="Etape%206%20%E2%80%93%20Calcul%20de%20la%20recette%20(reduce)/image.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-80d1-b7c1-f0f47e97ed85" class="">En programmation, cette idée se traduit à travers une fonction qui fait référence à elle-même. </p></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-8013-bfbc-c5b707aa25ed" class="">Essayons de retranscrire l’exemple des poupées russes à l’aide d’une fonction récursive, en nous fixant pour objectif de compter le nombre de poupées à l’aide d’une fonction récursive.</p></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-8095-b042-ddce12181d00" class="">Nous devons tout d’abord créer la fonction qui prend en paramètre une poupée, qu’elle contienne ou non une autre poupée :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="32da8a46-642a-8005-965c-f2b7d05631a4" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">Algorithme nombre_de_poupées(poupée)
+Début
+
+Fin</code></pre></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-8004-ae3d-c22c44880eb8" class="">Nous pouvons maintenant construire le corps de la fonction. Si la poupée en paramètre contient une autre poupée, nous retournons 1 pour compter cette poupée, et nous appelons de manière récursive la même fonction pour vérifier si l’autre poupée contient aussi une autre poupée.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="32da8a46-642a-8037-a6b8-e4845f71a952" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">Algorithme nombre_de_poupées(poupée)
+Début
+    Si poupée contient une autre poupée :
+        Retourner 1 + nombre_de_poupées(poupée à l’intérieur)
+    Fin Si
+Fin</code></pre></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-801b-8699-e1f742aaaac0" class="">Pour terminer, nous devons trouver un moyen <strong>d’arrêter</strong> cette fonction récursive, sinon nous aurons <strong>une boucle infinie</strong>. Ainsi, si la poupée ne contient pas de poupée, nous allons retourner 1, simplement pour comptabiliser cette poupée.</p></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-80f3-b17b-eed81c2fa0cf" class="">Nous avons donc l’algorithme final :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="32da8a46-642a-801e-bd10-d777f58c71f6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">Algorithme nombre_de_poupées(poupée)
+Début
+    Si poupée contient une autre poupée :
+        Retourner 1 + nombre_de_poupées(poupée à l’intérieur)
+    Sinon
+        Retourner 1
+    Fin Si
+Fin</code></pre></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-803f-ba5f-d5e9a1eeabdc" class="">Appliquons maintenant ce concept à notre cas : le calcul du revenu pour chacun des vendeurs. Dans le fichier <strong>fp_workshop1/e6_reduce.py, </strong>implémenter la méthode <code>compute_revenue_recursive</code>.</p></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-8075-8a68-cc1bd11e4d18" class="">Pour poursuivre l’analogie avec les poupées russes, nous pouvons imaginer que chacun des éléments de la liste d’items à traiter est une poupée. L’élément de fin de liste est la poupée la plus petite. L’élément qui le précède est la poupée qui le contient, et ainsi de suite. La fin du parcours récursif intervient donc quant nous rencontrons le dernier élément de la liste. Dans tous les autres cas, il faudra rappeler la fonction elle-même sur les éléments situés après l’élément courant…</p></div><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-804e-bd07-d6c245243b8c" class="">Résumé et prolongement</h2></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-801d-9d8d-ed12733c342c" class="">Cette étape a été le moyen de mettre en œuvre la fonction <code>functools.reduce</code>, qui permet de générer une donnée par agrégation successive du résultat de l’application d’une fonction aux items d’un itérable. Notons au passage que la fonction native <code><a href="https://docs.python.org/3.11/library/functions.html#sum">sum</a></code><a href="https://docs.python.org/3.11/library/functions.html#sum"> </a>propose une version pratique de <code>reduce</code> lorsque l’on doit sommer des nombres.</p></div><div style="display:contents" dir="auto"><p id="334a8a46-642a-80f8-947c-dcd84307148e" class="">Nous avons également vu un exemple convoquant la <em><strong>récursivité </strong></em>pour traiter le problème que nous avions à résoudre. Ce concept tout comme la fonction <code>reduce</code><em><strong> </strong></em>sont autant d’incarnations d’une autre façon d’appréhender les situations, reposant uniquement sur des fonctions.</p></div><div style="display:contents" dir="auto"><h1 id="32da8a46-642a-8031-92f3-c7805e4c2eb5" class="">Références</h1></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-8073-9dbc-c304cbd6f744" class=""><a href="https://openclassrooms.com/fr/courses/7527306-decouvrez-le-fonctionnement-des-algorithmes/7760945-voyez-le-monde-autrement-avec-la-recursivite">https://openclassrooms.com/fr/courses/7527306-decouvrez-le-fonctionnement-des-algorithmes/7760945-voyez-le-monde-autrement-avec-la-recursivite</a></p></div><div style="display:contents" dir="auto"><p id="32da8a46-642a-8040-8c83-e76e5f5cd788" class="">
+</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-807e-8634-dae215a67379" class=""><a href="Etape%205%20%E2%80%93%20Composition%20(Flux%20de%20donn%C3%A9es)%2031ba8a46642a8005bdecc98e68046f7f.html">&lt;&lt; Page précédente</a>                       <a href="../L%E2%80%99atelier%20du%20%C2%AB%20Vide%20grenier%20%C2%BB%2031ba8a46642a80cabcf8dd7e54e2723e.html">Accueil</a>                                                                 <a href="Epilogue%2031ba8a46642a8053a5fad5b45cf3c891.html">Page suivante &gt;&gt;</a></p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80b5-a856-e785d5ffc5bf" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

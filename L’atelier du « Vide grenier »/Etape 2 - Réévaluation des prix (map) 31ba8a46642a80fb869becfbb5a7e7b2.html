@@ -1,0 +1,744 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Etape 2 - Réévaluation des prix (map)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="31ba8a46-642a-80fb-869b-ecfbb5a7e7b2" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Etape%202%20-%20R%C3%A9%C3%A9valuation%20des%20prix%20(map)/openclipart-vectors-erlenmeyer-flask-147010_1920.png"/></div><h1 class="page-title" dir="auto">Etape 2 - Réévaluation des prix (map)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-8030-a4d5-fe40073272eb" class="">Notions visées</h2></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-802d-859b-fb36380eac3d" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">Découverte de la fonction </mark><em><mark class="highlight-teal"><code><strong>map</strong></code></mark></em><em><mark class="highlight-teal"><strong> </strong></mark></em><mark class="highlight-teal">et de l’alternative qu’elle peut représenter à une boucle,</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-80c5-9319-e6c2dfac2541" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">Approche et manipulation d’une fonction d’ordre supérieur : utiliser une fonction en tant	qu’argument de la fonction </mark><em><mark class="highlight-teal"><code><strong>map</strong></code></mark></em><em><mark class="highlight-teal"><strong> </strong></mark></em><mark class="highlight-teal">(autre illustration à la suite de celle vue lors de l’étape 1),</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-8024-8c11-fb8445b27241" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-teal">Nouvelle illustration du typage Duck. A travers le résultat renvoyé par la fonction </mark><em><mark class="highlight-teal"><code><strong>map</strong></code></mark></em><em><mark class="highlight-teal"><strong> </strong></mark></em><mark class="highlight-teal">et le fait	que ce ne soit pas une liste, ni la même chose que le résultat fourni par </mark><em><mark class="highlight-teal"><code><strong>filter</strong></code></mark></em><mark class="highlight-teal"> vue précédemment…</mark></li></ul></div><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-800b-810f-d4471145b6e8" class="">Contexte</h2></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8069-9809-f9f87a2bd838" class=""><mark class="highlight-blue">Bonne nouvelle, les organisateurs du vide grenier pourront bénéficier de la salle des fêtes communale pour y installer leurs étals le jour venu. Un élément imprévu survient toutefois : en effet, si la municipalité leur laisse les lieux à titre gracieux, elle demande une participation financière pour le nettoyage qui sera réalisé par un prestataire externe après l&#x27;événement. Pour absorber une partie de cette charge, les trois amis estiment qu&#x27;une augmentation forfaitaire de 10% sur tous les vêtements proposés devrait suffire.</mark></p></div><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-809c-ada7-f68b51f6f5ea" class="">Objectif</h2></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80d6-b255-ddf3ca7747c1" class="">A partir de la liste initiale des objets proposés à la vente, modifier le prix des objets appartenant à la catégorie<em><strong> </strong></em><em><code><strong>refs.ItemCategory.VETEMENTS</strong></code></em>. L’augmentation à appliquer, exprimée en pourcentage, est accessible directement dans <em><code><strong>refs.TAX_RATE</strong></code></em>.</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80b7-9e99-fad2e8e99680" class="">En pratique :</p></div><div style="display:contents" dir="auto"><ul id="31ba8a46-642a-800c-94b5-c2acfa772d3d" class="bulleted-list"><li style="list-style-type:disc">La liste des objets est disponible dans le module « <strong>refs </strong>». Elle peut être simplement récupérée via l’appel à la fonction <em><code><strong>refs.get_all_items()</strong></code></em>.</li></ul></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-800f-8a4b-ff6e35d68293" class=""><mark class="highlight-red">Attention :</mark></p></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-8083-a1da-e5b727efd7f3" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-red">L’objet liste fourni en argument ne doit donc pas être altéré,</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="320a8a46-642a-80a7-9818-eaee426c8aa6" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-red">La liste résultat ne doit pas modifier l&#x27;ordre des objets tel que trouvé dans la liste initiale.</mark></li></ul></div><div style="display:contents" dir="auto"><h3 id="31ba8a46-642a-8055-8c5c-dd9340b29141" class="">Partie A</h3></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-805a-8314-c10be4e9e1f3" class=""><mark class="highlight-pink_background">Tâche à réaliser :</mark><mark class="highlight-default_background"> d</mark>ans le fichier <strong>fp_workshop1/e2_map.py</strong>, implémenter la fonction <code><strong>apply_taxes_classic</strong></code><strong>.</strong> Il s’agit de parcourir successivement tous les objets de la liste fournie en argument, et d’augmenter de <em><code><strong>refs.TAX_RATE</strong></code></em>% le prix de vente des  items de celle-ci pour ceux d’entre eux qui appartiennent à la catégorie <em><code><strong>refs.ItemCategory.VETEMENTS</strong></code></em>. Les items résultant de ce travail, qu’ils soient modifiés ou non, seront placés dans une nouvelle liste. Cette version <span style="border-bottom:0.05em solid">devra</span> faire appel aux concepts de <strong>boucle </strong>et de <strong>condition</strong>.</p></div><div style="display:contents" dir="auto"><h3 id="31ba8a46-642a-8071-b6cd-d1287ecf4d0a" class="">Partie B</h3></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8031-ad1c-f9b8d6e2473b" class=""><mark class="highlight-pink_background">Tâche à réaliser :</mark><mark class="highlight-default_background"> d</mark>ans le fichier <strong>fp_workshop1/e2_map.py</strong>, implémenter le corps de la fonction <code><strong>apply_taxes_with_map</strong></code>. Cette seconde version a le même objectif que la fonction  implémentée à l’occasion de la partie A de l’étape. Toutefois, l&#x27;implémentation <span style="border-bottom:0.05em solid">NE DOIT pas</span> ici faire appel aux concepts de boucle et de  condition. En lieu et place, on utilisera la fonction native <code><strong>map</strong></code>.</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-803b-ad89-cbf02f48e11d" class="">Sur le principe, cette dernière permet d’appliquer une fonction à chaque élément d’un itérable (par<br/>exemple, une liste) et de retourner un nouvel itérable contenant les résultats.</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-802b-bf91-ecd2ceae0ca4" class="">Elle s&#x27;utilise comme suit : <code><strong>resultat = map(fonction, iterable)</strong></code></p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-8036-af6d-c0ba3aea8a71" class="">Elle retourne un objet de type <strong>map</strong>, qui est un itérable. Attention, cet objet n&#x27;est pas une liste (list).</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-809a-9f72-e297c12e889b" class="">Exemple :</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="31ba8a46-642a-80b0-b4ac-f3d5e36e02ad" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">def carre(x):
+   return x**2
+
+nombres = [1, 2, 3, 4, 5]
+resultat = map(carre, nombres)
+print(list(resultat))
+
+Résultat : 
+[1, 4, 9, 16, 25]</code></pre></div><div style="display:contents" dir="auto"><h2 id="31ba8a46-642a-8024-8b24-f6e8e4fbec29" class="">Résumé et prolongement</h2></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-8095-aba6-c91849844da6" class=""><em><strong>Résumé</strong></em></p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-80cd-9ae8-d6900b548625" class="">L’itération sur une ensemble d’items à traiter peut se faire autrement qu’à travers une boucle : Python propose nativement ou via des bibliothèques dédiées des outils puissants qui permettent de réaliser des actions sur des objets Itérables. Lors de l’étape précédente, nous avons vu que la fonction <code>filter</code> est l’un de ces outils. Elle permet, à  partir d’un Iterable source, de produire un Iterable résultat constitué uniquement des éléments souscrivant à une condition donnée.</p></div><div style="display:contents" dir="auto"><p id="320a8a46-642a-809b-8271-fc82cde01497" class="">Dans le prolongement de cette idée, nous venons de voir dans l’étape courante que la fonction native `map` se présente elle aussi comme une autre possibilité pour traiter un ensemble de données sans pour autant faire appel à une boucle explicite. Elle permet de produire un Iterator résultat en appliquant successivement une fonction donnée aux éléments d’un Iterator source.</p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80b8-b3f8-fbc71258531e" class=""><a href="Etape%201%20-%20S%C3%A9lection%20(filtre)%2031ba8a46642a806689defda764960ef9.html">&lt;&lt; Page précédente</a>                                     <a href="../L%E2%80%99atelier%20du%20%C2%AB%20Vide%20grenier%20%C2%BB%2031ba8a46642a80cabcf8dd7e54e2723e.html">Accueil</a>                                                     <a href="Etape%203%20%E2%80%93%20Tri%20(sort%20sorted)%2031ba8a46642a80529ad6f2c15ffeda7e.html">Page suivante &gt;&gt;</a></p></div><div style="display:contents" dir="auto"><p id="31ba8a46-642a-80e8-bc58-dba95194ee67" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
